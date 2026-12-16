@@ -4,14 +4,14 @@
 
 - **范围**：仅索引 `topics/` 下的专题文档；工作日志见 [工作日志入口](../summaries/work-log/README.md)。
 - **阅读提示**：留意“状态/边界”列，区分现场已验证的操作、阶段性判断和待验证的设计，不要把推测当成最终根因。
-- **索引核对日期**：2026-12-15（共 **18** 篇，按主要问题归类；跨领域内容可通过关键词搜索）。
+- **索引核对日期**：2026-12-16（共 **19** 篇，按主要问题归类；跨领域内容可通过关键词搜索）。
 
 ## 按领域浏览
 
 - [数据库、SQL 与备份（7）](#数据库sql-与备份7)
 - [Kubernetes、容器与存储（4）](#kubernetes容器与存储4)
 - [Nginx、网络与对象存储（3）](#nginx网络与对象存储3)
-- [桌面系统、WSL 与 Agent 工具（4）](#桌面系统wsl-与-agent-工具4)
+- [桌面系统、WSL 与 Agent 工具（5）](#桌面系统wsl-与-agent-工具5)
 
 ## 数据库、SQL 与备份（7）
 
@@ -42,7 +42,7 @@
 | [Nginx + hosts 下的 HTTPS / SSO 反向代理](./nginx-hosts-sso-reverse-proxy.md) | 浏览器通过 hosts 指向 Nginx、登录跳转另一 SSO 域名后失败时查：443 入口、HTTP 与 HTTPS 边界、`http` 反代和 `stream` TCP 透传、证书与 `proxy_redirect` 限制。 | 原理说明与方案选择 |
 | [S3 / COS Request has expired：系统时钟偏差](./s3-request-expired-clock-skew.md) | S3 兼容存储返回 `403 AccessDenied / Request has expired` 时查：签名时间戳、`ServerTime` 与本机时间比较、Windows / Linux 时钟检查。 | 已确认案例；注意 UTC 与本地时区转换 |
 
-## 桌面系统、WSL 与 Agent 工具（4）
+## 桌面系统、WSL 与 Agent 工具（5）
 
 | 文章 | 什么时候查 / 核心内容 | 状态 / 边界 |
 | --- | --- | --- |
@@ -50,6 +50,7 @@
 | [Claude 桌面 App + WSL + 手机 Remote Control](./claude-desktop-wsl-remote-control.md) | 需要在 WSL 内用 Claude Code、手机接续和接收推送时查：桌面 App 自带 CLI、WSL 每发行版设置、Remote Control 两种模式及推送开关。 | 桌面接续与手机推送已实测；界面设置可能变化 |
 | [Windows 11：Notepad++ 窗口重绘迟滞](./windows-notepadpp-rendering.md) | 最小化后切回 Notepad++ 出现**编辑区或 Theme 延迟重绘**时查：Scintilla 渲染模式 A/B 测试、`DirectWrite (Draw to GDI DC)` 的有效规避配置。 | 当前环境中 workaround 已验证 |
 | [银河麒麟 V10 SP1：xrandr 自定义分辨率](./kylin-desktop-xrandr-custom-resolution.md) | 系统设置缺少 `1600×900` 等显示模式时查：X11 下 `xrandr` 添加 modeline、输出端口确认、常见限制。 | 命令可执行；切换效果和重启持久化未确认 |
+| [腾讯会议：单屏 PowerPoint 演示者视图翻页不同步](./tencent-meeting-powerpoint-single-monitor-presenter-view.md) | 单显示器汇报时演示者视图翻页、全屏放映窗口不更新：先 `F5` 普通放映并共享放映窗口，再右键开启演示者视图；注意避免共享演讲备注。 | **现场操作已验证有效**；窗口初始化或捕获顺序的根因未确认 |
 
 ## 如何维护本索引
 
