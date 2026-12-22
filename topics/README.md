@@ -25,7 +25,6 @@
 | [Druid 连接池 CommunicationsException](./druid-connection-failure-network-jitter.md) | Druid 报连接通信失败并 `discard` 时查：`poolingCount`、`idleMillis`、`lastValidIdleMillis` 的含义、连接保活与网络排障证据。 | **阶段性判断**：倾向网络抖动，尚未最终定因 |
 | [Commvault 磁带全备：Chunk 提交失败、重连差异、时钟漂移与 10 次重启上限](./commvault-tape-backup-chunk-close-retries-2026.md) | 多日全备失败排查：两 Job 的 TapeMark/Chunk 统计、18 次中长等待失败与 2 次超长成功重连；追踪 11-10 TapeMark 线程长时间无日志、CS/MA Chunk 事件时间差从约 25s 漂至 29s、异常换算到 CS 侧每五分钟 :45～46 相位；解释 DM_MONITOR 与 MediaManager 日志无法证明 TCP 收发方向的边界，以及重试预算缓解方案。 | **阶段性排查**：确定 10 次重启耗尽导致整体失败；CS 周期性机制与旧连接失效/重建均属待证假设，SCSI 等待点、网络断链首发方未知 |
 | [Commvault：介质 Re-Copy 后 Aux-tape 的 Stream 11 缺失、磁带老化与主拷贝补拷](./commvault-aux-recopy-aged-stream11-2026.md) | 磁带 `DE0333L6` 的 Re-Copy 审计定位到 Job 700619；同流 `DE0343L6` 老化，Aux-tape 当前缺 Stream 11；主拷贝 HL 磁带虽过保留日期仍列为“辅助拷贝所需”，记录下次辅助拷贝前后核对点。 | **阶段性排查，等待下次 Auxiliary Copy 验证**；同流与时间关联已确认，Re-Copy 致老化的因果和实际补拷成功均未证实 |
-
 | [NFS 大目录 READDIR：Restic 备份卡滞、麒麟内核差异与 NAT 溯源（2026-12）](./nfs-readdir-restic-kylin-kernel-regression-2026.md) | 数据库服务器持续高出向流量、文件备份迁移后长期卡住时查：网卡/TCP/NFS 增量关联、NFSv4 客户端标识绕过 NAT、mountstats/FD/线程栈定位、32 KiB→1 MiB 的 dtsize 差异及补丁线索；含麒麟厂商报障材料。 | **终止残留备份后流量下降，直接原因已验证**；具体内核缺陷、rsize 规避及备份恢复待验证 |
 
 ## Kubernetes、容器与存储（4）

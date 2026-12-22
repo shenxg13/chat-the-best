@@ -122,10 +122,10 @@ free -h
 sar -B 1 5
 rpm -q --changelog kernel-$(uname -r) | grep -iE 'nfs|readdir|cookie'
 rpm -q --changelog kernel-$(uname -r) | grep -E '438543|442990'
-awk '/^device /{f=($2~/N-ERPF$/)} f&&/caps:|READDIR:/' /proc/self/mountstats
+awk '/^device /{f=($2~/example-export$/)} f&&/caps:|READDIR:/' /proc/self/mountstats
 ```
 
-最后一行中的 N-ERPF 为示例 export 后缀，按实际替换。`caps: dtsize` 是目录读取缓冲区实际值；不同内核即使 `rsize` 相同也可能有完全不同的 dtsize。查看 Restic 版本、命令参数、仓库是否相同、任务范围及内存/网络条件；`--no-scan` 仅禁用预估进度的扫描，不等于备份不遍历目录；`--no-cache` 指 Restic 自身缓存，不是 NFS 页缓存。
+最后一行中的 example-export 为示例 export 后缀，按实际替换。`caps: dtsize` 是目录读取缓冲区实际值；不同内核即使 `rsize` 相同也可能有完全不同的 dtsize。查看 Restic 版本、命令参数、仓库是否相同、任务范围及内存/网络条件；`--no-scan` 仅禁用预估进度的扫描，不等于备份不遍历目录；`--no-cache` 指 Restic 自身缓存，不是 NFS 页缓存。
 
 ## 4. 内核变更线索与根因边界
 
