@@ -38,9 +38,9 @@ Windows 11
 - Windows 11
 - ROG G635L
 - 32GB 内存
-- Windows 本地磁盘剩余空间 700GB+
+- 2026-12-24 已将 `tm-lab` 所在发行版的运行盘迁到新增 NVMe，路径为 `D:\wsl_backup\alma-tm-lab\ext4.vhdx`。
 - WSL2 使用 AlmaLinux 系发行版
-- 当前实际开发实例名：`alma-tm`
+- 当前实际开发实例名：`alma-tm-lab`
 - Linux 开发用户：`sfmon`
 - 主要项目：`/home/sfmon/code/tm-lab`
 
@@ -53,14 +53,10 @@ wsl -l -v
 进入实例：
 
 ```powershell
-wsl -d alma-tm
+wsl -d alma-tm-lab
 ```
 
-设置默认实例：
-
-```powershell
-wsl --set-default alma-tm
-```
+截至 2026-12-24，Windows 默认发行版为 `alma-appops-hub`。`tm-lab` 使用单独的 Remote Project，进入时显式指定目标发行版即可，无需修改全局默认值。
 
 关闭整个 WSL：
 
@@ -68,7 +64,7 @@ wsl --set-default alma-tm
 wsl --shutdown
 ```
 
-如果 Native Codex 的 WSL 模式存在默认发行版选择问题，优先确保 `alma-tm` 前带 `*`，即它是 Windows 当前默认 WSL distro。
+如果项目进入了错误的发行版，先核对 Remote Project 的主机和 Linux 路径。`wsl -l -v` 中的 `*` 只标记 Windows 默认发行版。
 
 ## WSL2 的角色
 
@@ -176,11 +172,13 @@ export NO_PROXY="$no_proxy"
 
 ## WSL 备份 / 恢复点
 
+2026-12-24 的 [WSL 2 跨盘迁移与更新 403 排查](./wsl2-move-distro-nvme-update-403.md)记录了 VHDX 冷备份、`wsl --manage --move`、首次启动前的 SHA256 校验和 Codex 验收。下面的导出命令用于单独建立恢复点。若发行版有写入任务，先正常停止应用和数据库。
+
 WSL 没有 VMware 式增量快照树，可使用：
 
 ```powershell
-wsl --terminate alma-tm
-wsl --export alma-tm D:\WSL-Backup\alma-tm-base.vhdx --format vhd
+wsl --terminate alma-tm-lab
+wsl --export alma-tm-lab D:\WSL-Backup\alma-tm-lab-base.vhdx --format vhd
 ```
 
 适合建立恢复点的阶段：
@@ -208,7 +206,7 @@ code .
 Windows
 └── VS Code GUI
     └── Remote WSL
-        └── VS Code Server（运行在 alma-tm）
+        └── VS Code Server（运行在 alma-tm-lab）
             ├── 读取 Linux 项目文件
             ├── 运行终端
             ├── 调用 Git / Python / PostgreSQL
@@ -254,19 +252,21 @@ Windows Native App 的 Codex 支持把 Agent Environment 设为 WSL。
 Windows ChatGPT Native App
 └── Codex
     └── Agent Environment = WSL
-        └── alma-tm
+        └── alma-tm-lab
             └── /home/sfmon/code/tm-lab
 ```
 
 项目在 Windows 文件选择器中可以通过类似路径选择：
 
 ```text
-\\wsl.localhost\alma-tm\home\sfmon\code\tm-lab
+\\wsl.localhost\alma-tm-lab\home\sfmon\code\tm-lab
 ```
 
 关键点不是 UI 中是否能展开目录，而是 Agent 的实际执行环境。
 
-### 当前实测结果
+### 既有项目的实测结果
+
+以下为此前的客户端验证记录。2026-12-24 跨盘迁移后的验收范围见[迁移专题](./wsl2-move-distro-nvme-update-403.md)。
 
 已经在 Native App 的 Codex Project 中添加 `tm-lab`，并由 Codex 自检确认：
 
@@ -304,6 +304,8 @@ Native Codex  -> Agent / 任务 / 会话中心
 ```
 
 ## Native Codex 与 VS Code Codex 的会话历史
+
+2026-12-24 的跨盘迁移保留了 `remote-wsl:alma-tm-lab` 和原项目路径。迁移前后比对 Windows 端项目与主机映射，46 个未归档主会话全部匹配。这项检查只验证既有项目关联的连续性，未验证不同客户端会自动同步历史。
 
 当前不要假设两者的 Codex 对话历史互通。
 
@@ -445,7 +447,7 @@ VS Code
 
 ```text
 ROG G635L / Windows 11
-└── WSL2 alma-tm
+└── WSL2 alma-tm-lab
     ├── /home/sfmon/code/tm-lab
     ├── PostgreSQL 17
     ├── Python + uv
@@ -466,6 +468,8 @@ ROG G635L / Windows 11
 POC 阶段优先使用本地 WSL + PostgreSQL；完整大数据量或长期性能验证时再考虑额外计算 / 存储资源。
 
 ## PostgreSQL 17 / PGDG 关键点
+
+2026-12-24 迁移前检查时，WSL 中 PostgreSQL 17 默认实例已关闭，默认数据目录内未发现 `tm_lab` 业务库。实际业务连接目标需另行核实。以下为初始化新环境的说明，已有实例迁移后不要重新执行 `initdb`。
 
 AlmaLinux 中通过 PGDG 使用 PostgreSQL 17：
 
@@ -508,10 +512,10 @@ Work                -> 调研 / 分析 / 交付物
 
 ## 后续恢复上下文时的关键点
 
-1. 主力系统是 `Windows 11 + WSL2 AlmaLinux`，当前实际开发实例为 `alma-tm`，Linux 用户为 `sfmon`。
+1. 主力系统是 `Windows 11 + WSL2 AlmaLinux`，当前实际开发实例为 `alma-tm-lab`，Linux 用户为 `sfmon`。
 2. `tm-lab` 位于 `/home/sfmon/code/tm-lab`，代码与 PostgreSQL 数据均优先留在 WSL Linux 文件系统。
 3. VS Code GUI 在 Windows，Remote WSL / VS Code Server 在 Linux；Codex Extension 可直接在 WSL 中工作。
-4. Windows Native App 的 Codex 已经实测可以真正进入 `alma-tm` 的 WSL2 环境，并以 `tm-lab` 为工作目录。
+4. Native Codex 已有指向 `alma-tm-lab` 的 Remote Project。跨盘迁移后先使用原项目验证会话接续。
 5. Native Codex Project 只显示项目名、不展示完整文件树并不代表失败；以 `pwd / uname / git root / ls` 验证实际环境。
 6. Native Codex 与 VS Code Codex 当前不要假设聊天历史互通；同一 repo 下已有 VS Code 对话在 Native App 中可能不可见。
 7. 不建议为了共享历史手工强行合并 Windows / WSL 的 `CODEX_HOME`。

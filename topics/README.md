@@ -4,14 +4,14 @@
 
 - **范围**：仅索引 `topics/` 下的专题文档；工作日志见 [工作日志入口](../summaries/work-log/README.md)。
 - **阅读提示**：留意“状态/边界”列，区分现场已验证的操作、阶段性判断和待验证的设计，不要把推测当成最终根因。
-- **索引核对日期**：2026-12-22（共 **21** 篇，按主要问题归类；跨领域内容可通过关键词搜索）。
+- **索引核对日期**：2026-12-24（共 **22** 篇，按主要问题归类；跨领域内容可通过关键词搜索）。
 
 ## 按领域浏览
 
 - [数据库、SQL 与备份（9）](#数据库sql-与备份9)
 - [Kubernetes、容器与存储（4）](#kubernetes容器与存储4)
 - [Nginx、网络与对象存储（3）](#nginx网络与对象存储3)
-- [桌面系统、WSL 与 Agent 工具（5）](#桌面系统wsl-与-agent-工具5)
+- [桌面系统、WSL 与 Agent 工具（6）](#桌面系统wsl-与-agent-工具6)
 
 ## 数据库、SQL 与备份（9）
 
@@ -44,11 +44,12 @@
 | [Nginx + hosts 下的 HTTPS / SSO 反向代理](./nginx-hosts-sso-reverse-proxy.md) | 浏览器通过 hosts 指向 Nginx、登录跳转另一 SSO 域名后失败时查：443 入口、HTTP 与 HTTPS 边界、`http` 反代和 `stream` TCP 透传、证书与 `proxy_redirect` 限制。 | 原理说明与方案选择 |
 | [S3 / COS Request has expired：系统时钟偏差](./s3-request-expired-clock-skew.md) | S3 兼容存储返回 `403 AccessDenied / Request has expired` 时查：签名时间戳、`ServerTime` 与本机时间比较、Windows / Linux 时钟检查。 | 已确认案例；注意 UTC 与本地时区转换 |
 
-## 桌面系统、WSL 与 Agent 工具（5）
+## 桌面系统、WSL 与 Agent 工具（6）
 
 | 文章 | 什么时候查 / 核心内容 | 状态 / 边界 |
 | --- | --- | --- |
-| [Windows + WSL2 + VS Code + Codex 开发环境](./windows-wsl-vscode-codex.md) | 恢复或比较**VS Code Codex Extension、Native Codex 与 Work** 的使用方式时查：WSL 目录与代理、项目路径、会话历史隔离、备份和双入口分工。 | 当前个人环境记录；产品行为可能随版本变化 |
+| [Windows + WSL2 + VS Code + Codex 开发环境](./windows-wsl-vscode-codex.md) | 恢复或比较**VS Code Codex Extension、Native Codex 与 Work** 的使用方式时查：WSL 目录与代理、项目路径、会话历史隔离、备份和双入口分工。 | 已更新 `alma-tm-lab` 实例名与存储位置。跨客户端历史互通未确认 |
+| [WSL 2 跨盘迁移如何保留 Codex 会话？更新遇到 403 怎么查？](./wsl2-move-distro-nvme-update-403.md) | `alma-tm-lab` 从 C 盘迁到 D 盘 NVMe。按停写、冷备份、更新、`--move`、首次启动前校验、登录验收的顺序操作。`Wsl/UpdatePackage/0x80190193` 对照 GitHub 匿名 API 额度和重置时间。 | **迁移、启动、46/46 主会话关联及限流已验证**。历史对话实际接续、手机端和回退未实测 |
 | [Claude 桌面 App + WSL + 手机 Remote Control](./claude-desktop-wsl-remote-control.md) | 需要在 WSL 内用 Claude Code、手机接续和接收推送时查：桌面 App 自带 CLI、WSL 每发行版设置、Remote Control 两种模式及推送开关。 | 桌面接续与手机推送已实测；界面设置可能变化 |
 | [Windows 11：Notepad++ 窗口重绘迟滞](./windows-notepadpp-rendering.md) | 最小化后切回 Notepad++ 出现**编辑区或 Theme 延迟重绘**时查：Scintilla 渲染模式 A/B 测试、`DirectWrite (Draw to GDI DC)` 的有效规避配置。 | 当前环境中 workaround 已验证 |
 | [银河麒麟 V10 SP1：xrandr 自定义分辨率](./kylin-desktop-xrandr-custom-resolution.md) | 系统设置缺少 `1600×900` 等显示模式时查：X11 下 `xrandr` 添加 modeline、输出端口确认、常见限制。 | 命令可执行；切换效果和重启持久化未确认 |
